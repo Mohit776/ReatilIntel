@@ -1,0 +1,14 @@
+# --- The "Hackathon-Safe" AI Stack ---
+
+# Core AI: Pinning versions known to work together
+tensorflow==2.15.0
+keras==2.15.0
+deepface==0.0.82
+
+# Dependencies for TensorFlow 2.15
+numpy<2.0,>=1.23.5
+ml-dtypes==0.2.0
+protobuf<5.0
+
+# Your other tools
+opencv-python
