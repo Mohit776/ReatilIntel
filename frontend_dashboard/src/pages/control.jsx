@@ -6,13 +6,14 @@ import CheckoutCamera from '../CheckoutCamera';
 import CashierAction from '../CashierAction';
 import ManagerAnalytics from '../ManagerAnalytics';
 import LiveVIPAlerts from '../LiveVIPAlerts';
+import { Link } from 'react-router-dom';
 
 export default function Home() {
 
   const [analyticsData, setAnalyticsData] = useState([]);
   const [activeCustomer, setActiveCustomer] = useState(null);
 
-  const [mobileNumber, setMobileNumber] = useState(""); 
+  const [mobileNumber, setMobileNumber] = useState("");
   const [transactionAmount, setTransactionAmount] = useState("");
 
   const [vipAlerts, setVipAlerts] = useState([]);
@@ -115,7 +116,7 @@ export default function Home() {
 
     try {
       await api.postTransaction(
-        activeCustomer.customer_id, 
+        activeCustomer.customer_id,
         transactionAmount,
         mobileNumber
       );
@@ -136,44 +137,81 @@ export default function Home() {
   // RENDER UI
   // -----------------------------
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
-      
-      <h1 className="text-4xl font-bold text-center mb-8">
-        RetailIntel Dashboard
-      </h1>
+    <div className="min-h-screen bg-slate-900 text-cyan-50 p-6 font-mono selection:bg-cyan-500 selection:text-slate-900">
 
-      <div className="flex flex-col md:flex-row gap-8">
+      {/* HEADER */}
+      <header className="flex justify-between items-center mb-8 border-b border-cyan-900/50 pb-4">
+        <div className="flex items-center gap-4">
+          <div className="h-3 w-3 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.8)]"></div>
+          <h1 className="text-3xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 uppercase">
+            RetailIntel <span className="text-slate-500 text-xl">| Control Room</span>
+          </h1>
+        </div>
 
-        {/* LEFT SIDE */}
-        <div className="flex-1 flex flex-col gap-8">
+        <div className="flex items-center gap-6">
+          <div className="text-right hidden md:block">
+            <p className="text-xs text-cyan-500 uppercase tracking-widest">System Status</p>
+            <p className="text-sm font-bold text-emerald-400">ONLINE</p>
+          </div>
+          <Link to="/" className="bg-cyan-900/30 hover:bg-cyan-500/20 border border-cyan-500/50 text-cyan-400 hover:text-cyan-300 font-bold py-2 px-6 rounded transition-all duration-300 uppercase text-sm tracking-wider hover:shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+            Switch to Cashier
+          </Link>
+        </div>
+      </header>
 
-          <CheckoutCamera 
-            webcamRef={webcamRef}
-            onDetect={handleDetectCustomer}
-            onAutoDetect={handleAutoDetect}
-            isLoading={isLoading}
-          />
+      {/* MAIN GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-140px)]">
 
-          <CashierAction 
-            activeCustomer={activeCustomer}
-            transactionAmount={transactionAmount}
-            setTransactionAmount={setTransactionAmount}
-            mobileNumber={mobileNumber}
-            setMobileNumber={setMobileNumber}
-            onSubmit={handleSubmitTransaction}
-            isLoading={isLoading}
-          />
+        {/* LEFT COLUMN - CAMERA & ACTIONS */}
+        <div className="lg:col-span-8 flex flex-col gap-6 h-full overflow-y-auto pr-2 custom-scrollbar">
+
+          {/* CAMERA FEED */}
+          <div className="relative group">
+            <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg opacity-30 group-hover:opacity-50 transition duration-500 blur"></div>
+            <div className="relative bg-slate-900 rounded-lg border border-cyan-900/50 p-1">
+              <CheckoutCamera
+                webcamRef={webcamRef}
+                onDetect={handleDetectCustomer}
+                onAutoDetect={handleAutoDetect}
+                isLoading={isLoading}
+                cameraHeight="h-[600px]"
+                cameraWidth="w-full"
+              />
+            </div>
+          </div>
+
+          {/* ACTION PANEL */}
+          <div className="relative">
+            <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-cyan-500"></div>
+            <div className="absolute top-0 right-0 w-2 h-2 border-t-2 border-r-2 border-cyan-500"></div>
+            <div className="absolute bottom-0 left-0 w-2 h-2 border-b-2 border-l-2 border-cyan-500"></div>
+            <div className="absolute bottom-0 right-0 w-2 h-2 border-b-2 border-r-2 border-cyan-500"></div>
+
+            <CashierAction
+              activeCustomer={activeCustomer}
+              transactionAmount={transactionAmount}
+              setTransactionAmount={setTransactionAmount}
+              mobileNumber={mobileNumber}
+              setMobileNumber={setMobileNumber}
+              onSubmit={handleSubmitTransaction}
+              isLoading={isLoading}
+            />
+          </div>
 
           {error && (
-            <div className="bg-red-600 p-4 rounded-lg">{error}</div>
+            <div className="bg-red-900/20 border border-red-500/50 text-red-400 p-4 rounded-lg flex items-center gap-3 animate-pulse">
+              <span className="text-xl">⚠️</span> {error}
+            </div>
           )}
         </div>
 
-        {/* VIP FEED */}
-        <LiveVIPAlerts alerts={vipAlerts} />
+        {/* RIGHT COLUMN - VIP FEED */}
+        <div className="lg:col-span-4 h-full flex flex-col">
+          <div className="flex-1 bg-slate-800/50 backdrop-blur-sm rounded-lg border border-slate-700 overflow-hidden flex flex-col">
+            <LiveVIPAlerts alerts={vipAlerts} />
+          </div>
+        </div>
 
-        {/* ANALYTICS (if needed) */}
-        {/* <ManagerAnalytics data={analyticsData} /> */}
       </div>
     </div>
   );

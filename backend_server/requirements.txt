@@ -1,7 +1,6 @@
 # --- The "Hackathon-Safe" AI Stack ---
 
-# Core AI: Pinning versions known to work together
-tensorflow==2.15.0
+# Core AI: Pinning versions known to
 keras==2.15.0
 deepface==0.0.82
 
@@ -11,7 +10,8 @@ ml-dtypes==0.2.0
 protobuf<5.0
 
 # Your other tools
-opencv-python
+# opencv-python
+opencv-python>=4.5.5.64
 fastapi
 uvicorn[standard]
 sqlmodel

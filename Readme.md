@@ -20,7 +20,7 @@ A mono-repo for a real-time retail intelligence system combining:
 - **frontend_dashboard/**
   React + Vite dashboard (dev server on 5173 by default).
 - **ai_workspace/**
-  Optional Python workspace for AI utilities and experiments.
+  Optional Python workspace for AI utilities and experiments. 
 
 ---
 
